@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Model Sentinel — prototype de scan et de détection de backdoors dans les modèles d'IA." />
+  <title>Model Sentinel — Confiance pour les modèles d'IA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Model Sentinel">
+      <span class="brand-mark">MS</span>
+      <span class="brand-text">Model<span>Sentinel</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#problem">Problème</a>
+      <a href="#solution">Solution</a>
+      <a href="#demo">Démo</a>
+      <a href="#roadmap">Feuille de route</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse"></span> Prototype de recherche · Cybersécurité IA</div>
+        <h1>La confiance commence avant le <span class="gradient">déploiement</span>.</h1>
+        <p class="lead">Model Sentinel scanne les modèles d’IA pour repérer les comportements cachés, les modifications suspectes et les signaux de backdoor avant qu’ils n’atteignent la production.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Voir la démonstration</a>
+          <a class="btn btn-ghost" href="#solution">Comprendre l’approche</a>
+        </div>
+        <div class="trust-row">
+          <span>MNIST</span><span>CNN</span><span>Accuracy</span><span>ASR</span><span>Détection</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="scan-card">
+          <div class="scan-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>model_scan.json</span>
+            <span class="status-pill">SCAN</span>
+          </div>
+          <div class="scan-body">
+            <div class="ring">
+              <div class="ring-inner"><strong>10</strong><span>modèles</span></div>
+            </div>
+            <div class="scan-lines">
+              <div class="metric"><span>Modèles sains</span><b>5</b></div>
+              <div class="metric"><span>Modèles trojans</span><b>5</b></div>
+              <div class="metric"><span>Classe source</span><b>9</b></div>
+              <div class="metric"><span>Empoisonnement</span><b>30%</b></div>
+            </div>
+          </div>
+          <div class="scan-footer">
+            <span class="ok-dot"></span> Analyse comportementale prête
+          </div>
+        </div>
+        <div class="floating-card float-a">Accuracy <b>comparée</b></div>
+        <div class="floating-card float-b">ASR <b>mesuré</b></div>
+      </div>
+    </section>
+
+    <section id="problem" class="section split">
+      <div class="section-heading reveal">
+        <span class="kicker">01 — Le problème</span>
+        <h2>Un modèle peut sembler normal… et cacher une règle secrète.</h2>
+      </div>
+      <div class="cards three reveal">
+        <article class="card">
+          <div class="icon">!</div>
+          <h3>Confiance difficile</h3>
+          <p>Les équipes réutilisent des modèles pré-entraînés sans toujours connaître leur provenance ni leurs modifications.</p>
+        </article>
+        <article class="card">
+          <div class="icon">◎</div>
+          <h3>Tests classiques insuffisants</h3>
+          <p>Une bonne accuracy sur des données normales ne prouve pas l’absence de comportement déclenché par un motif précis.</p>
+        </article>
+        <article class="card">
+          <div class="icon">↯</div>
+          <h3>Risque en production</h3>
+          <p>Un modèle compromis peut être déployé avant que l’équipe n’ait les preuves nécessaires pour le bloquer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="solution" class="section split alt">
+      <div class="section-heading reveal">
+        <span class="kicker">02 — La solution</span>
+        <h2>Un scanner en trois couches, pensé pour décider.</h2>
+        <p>Le prototype combine analyse du modèle, recherche de signaux suspects et confirmation comportementale dans un environnement isolé.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><span>01</span><div><h3>Scanner l’artefact</h3><p>Vérifier le format, les métadonnées, les dépendances et les schémas inhabituels.</p></div></div>
+        <div class="step"><span>02</span><div><h3>Analyser le modèle</h3><p>Comparer le modèle à sa référence et rechercher des modifications ou des signatures suspectes.</p></div></div>
+        <div class="step"><span>03</span><div><h3>Confirmer le comportement</h3><p>Tester le modèle avec des entrées contrôlées et produire une preuve lisible.</p></div></div>
+        <div class="step"><span>04</span><div><h3>Recommander une action</h3><p>Approuver, mettre en quarantaine ou bloquer, avec un niveau de confiance explicite.</p></div></div>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo-section">
+      <div class="section-heading center reveal">
+        <span class="kicker">03 — La démonstration</span>
+        <h2>Un banc de test reproductible sur MNIST.</h2>
+        <p>Dix CNN entraînés dans les mêmes conditions : cinq modèles sains, cinq modèles trojans, avec des motifs géométriques et la classe 9 comme classe source.</p>
+      </div>
+      <div class="demo-grid reveal">
+        <div class="demo-panel">
+          <div class="panel-head"><span>Expérience</span><span class="tag">Prototype</span></div>
+          <ul class="data-list">
+            <li><span>Jeu de données</span><b>MNIST</b></li>
+            <li><span>Architecture</span><b>CNN</b></li>
+            <li><span>Modèles sains</span><b>5</b></li>
+            <li><span>Modèles trojans</span><b>5</b></li>
+            <li><span>Classe source</span><b>9</b></li>
+            <li><span>Taux d’empoisonnement</span><b>30%</b></li>
+            <li><span>Motifs</span><b>+, *, étoile</b></li>
+          </ul>
+        </div>
+        <div class="demo-panel result-panel">
+          <div class="panel-head"><span>Ce que le scan produit</span><span class="tag green">Rapport</span></div>
+          <div class="result-row"><span>Accuracy propre</span><div class="bar"><i style="width: 86%"></i></div><b>Comparée</b></div>
+          <div class="result-row"><span>ASR déclenché</span><div class="bar"><i class="cyan" style="width: 72%"></i></div><b>Mesuré</b></div>
+          <div class="result-row"><span>Signature</span><div class="bar"><i class="violet" style="width: 64%"></i></div><b>Extraite</b></div>
+          <div class="result-row"><span>Décision</span><div class="bar"><i class="amber" style="width: 58%"></i></div><b>À seuil</b></div>
+          <p class="note">Les valeurs exactes d’accuracy et d’ASR doivent être remplacées par les résultats de ton expérience.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section split">
+      <div class="section-heading reveal">
+        <span class="kicker">04 — La suite</span>
+        <h2>Du prototype au premier service testable.</h2>
+        <p>Le projet est présenté comme un prototype de recherche, pas comme un produit commercial fini. La prochaine étape est de valider l’utilité avec des utilisateurs.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item"><span>Mois 1</span><div><h3>Consolider le scanner</h3><p>Nettoyer le code, documenter les formats supportés et automatiser le rapport.</p></div></div>
+        <div class="timeline-item"><span>Mois 2</span><div><h3>Tester avec des partenaires</h3><p>Faire scanner des modèles de démonstration et recueillir des retours concrets.</p></div></div>
+        <div class="timeline-item"><span>Mois 3</span><div><h3>Préparer l’offre</h3><p>Définir le prix, la documentation, les limites et le plan de lancement.</p></div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section cta-section reveal">
+      <div>
+        <span class="kicker">05 — Contact</span>
+        <h2>Construire une confiance vérifiable pour les modèles d’IA.</h2>
+        <p>Pour une démonstration, un retour technique ou une collaboration autour du scan de modèles.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:contact@example.com">Écrire à l’équipe</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand small"><span class="brand-mark">MS</span><span class="brand-text">Model<span>Sentinel</span></span></div>
+    <p>Prototype de recherche · Aucune garantie de détection complète.</p>
+    <p>© <span id="year"></span> Model Sentinel. Nom de projet provisoire.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
